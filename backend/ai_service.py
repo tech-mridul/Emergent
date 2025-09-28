@@ -145,7 +145,17 @@ class AIService:
             
             # Parse and convert to AIRecommendation objects
             try:
-                recommendations_data = json.loads(response)
+                # Remove markdown code blocks if present
+                clean_response = response.strip()
+                if clean_response.startswith('```json'):
+                    clean_response = clean_response[7:]
+                if clean_response.startswith('```'):
+                    clean_response = clean_response[3:]
+                if clean_response.endswith('```'):
+                    clean_response = clean_response[:-3]
+                clean_response = clean_response.strip()
+                
+                recommendations_data = json.loads(clean_response)
                 recommendations = []
                 
                 for rec_data in recommendations_data:
