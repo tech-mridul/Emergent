@@ -3,8 +3,8 @@ from typing import List, Dict, Any, Optional
 import os
 import json
 from datetime import datetime
-from .models import UserProfile, Quest, AIRecommendation, QuestCategory, QuestDifficulty
-from .database import get_database, COLLECTIONS
+from models import UserProfile, Quest, AIRecommendation, QuestCategory, QuestDifficulty
+from database import get_database, COLLECTIONS
 import logging
 from dotenv import load_dotenv
 import uuid
