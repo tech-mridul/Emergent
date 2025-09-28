@@ -77,9 +77,19 @@ class AIService:
             user_message = UserMessage(text=user_context)
             response = await chat.send_message(user_message)
             
-            # Parse the response as JSON
+            # Parse the response as JSON (handle markdown code blocks)
             try:
-                quests_data = json.loads(response)
+                # Remove markdown code blocks if present
+                clean_response = response.strip()
+                if clean_response.startswith('```json'):
+                    clean_response = clean_response[7:]
+                if clean_response.startswith('```'):
+                    clean_response = clean_response[3:]
+                if clean_response.endswith('```'):
+                    clean_response = clean_response[:-3]
+                clean_response = clean_response.strip()
+                
+                quests_data = json.loads(clean_response)
                 return quests_data if isinstance(quests_data, list) else []
             except json.JSONDecodeError:
                 logger.error(f"Failed to parse AI response as JSON: {response}")
