@@ -101,3 +101,37 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Building a Gamified Platform to Promote Sustainable Farming Practices for farmers and regular users.
+  
+  Problem: Despite numerous awareness campaigns, many farmers still rely on unsustainable practices—excessive chemical use, over-irrigation, or mono-cropping—due to habit, lack of training, or limited engagement. Traditional training methods often fail to inspire lasting behavioural change, especially among younger farmers.
+  
+  Core Features Required:
+  - Learning Through Play: Convert best practices—such as organic input use, mixed cropping, soil health management—into engaging missions or tasks.
+  - Personalized Quests: Tailor challenges based on the farmer's crop, location, and farm size—e.g., "Complete 3 weeks of mulching on banana fields" or "Switch to bio-pesticides this season."
+  - Progress Tracker: Visual dashboards showing farmer progress, sustainability score, and learning badges.
+  - Peer Sharing & Leaderboards: Allow farmers to share progress and earn recognition locally or panchayat-wise.
+  - Incentive System: Link rewards to real-world benefits like scheme eligibility points, training credits, or public recognition.
+  
+  Expected Impact: Encourages adoption of eco-friendly practices in a fun, engaging way. Builds a digitally connected community of progressive farmers. Makes sustainable farming accessible, especially for youth and early adopters.
+
+backend: []
+
+frontend: []
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0" 
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus: []
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Initial setup complete. Basic React + FastAPI + MongoDB app is running successfully. Ready to start implementing the Gamified Sustainable Farming Platform features."
