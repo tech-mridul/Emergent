@@ -5,8 +5,8 @@ from jose import JWTError, jwt
 from datetime import datetime, timedelta
 from typing import Optional
 import os
-from .models import UserProfile
-from .database import get_database, COLLECTIONS
+from models import UserProfile
+from database import get_database, COLLECTIONS
 
 # Security setup
 security = HTTPBearer()
