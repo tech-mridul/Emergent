@@ -32,6 +32,8 @@ class APITester:
         self.user_id = None
         self.test_results = []
         self.quest_id = None
+        import time
+        self.timestamp = str(int(time.time()))
         
     async def __aenter__(self):
         self.session = aiohttp.ClientSession()
