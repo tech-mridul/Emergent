@@ -303,19 +303,13 @@ class APITester:
     
     async def test_unauthorized_access(self):
         """Test that protected endpoints require authentication"""
-        # Temporarily remove auth token
-        temp_token = self.auth_token
-        self.auth_token = None
-        
-        success, data, status = await self.make_request("GET", "/auth/me")
+        # Make request without any authorization header
+        success, data, status = await self.make_request("GET", "/auth/me", headers={})
         
         if not success and status == 401:
             self.log_result("Unauthorized Access Protection", True, "Protected endpoints properly secured")
         else:
             self.log_result("Unauthorized Access Protection", False, "Protected endpoints not properly secured")
-        
-        # Restore auth token
-        self.auth_token = temp_token
     
     def print_summary(self):
         """Print test summary"""
