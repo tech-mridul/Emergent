@@ -114,7 +114,7 @@ class APITester:
     async def test_user_login(self):
         """Test user login functionality"""
         login_data = {
-            "username": "ravi_farmer_kochi",
+            "username": f"ravi_farmer_kochi_{timestamp}",
             "password": "SecurePass123!"
         }
         
