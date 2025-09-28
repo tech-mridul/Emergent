@@ -11,10 +11,10 @@ from datetime import datetime, timedelta
 import json
 
 # Import our models and services
-from .models import *
-from .database import connect_to_mongo, close_mongo_connection, get_database, COLLECTIONS
-from .auth import get_current_user, create_access_token, verify_password, get_password_hash
-from .ai_service import ai_service
+from models import *
+from database import connect_to_mongo, close_mongo_connection, get_database, COLLECTIONS
+from auth import get_current_user, create_access_token, verify_password, get_password_hash
+from ai_service import ai_service
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
