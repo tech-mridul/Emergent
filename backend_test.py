@@ -85,10 +85,12 @@ class APITester:
     
     async def test_user_registration(self):
         """Test user registration with Kerala farmer profile"""
-        # Create realistic Kerala farmer data
+        # Create realistic Kerala farmer data with unique timestamp
+        import time
+        timestamp = str(int(time.time()))
         registration_data = {
-            "username": "ravi_farmer_kochi",
-            "email": "ravi.farmer@gmail.com",
+            "username": f"ravi_farmer_kochi_{timestamp}",
+            "email": f"ravi.farmer.{timestamp}@gmail.com",
             "password": "SecurePass123!",
             "full_name": "Ravi Krishnan",
             "age": 35,
